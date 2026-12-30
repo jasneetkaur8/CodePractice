@@ -23,6 +23,15 @@
  * The constructor runs once; pickIndex runs many times. Do the heavy work in
  * the constructor so that each pick is fast.
  *
+ * Interview follow-ups:
+ *   - Why binary search on prefix sums? O(n) build, O(log n) per pick.
+ *   - Weights get UPDATED: Fenwick tree / segment tree for O(log n) update+pick.
+ *   - O(1) per pick: Alias method (Vose), O(n) build.
+ *   - Off-by-one: random in [1, total] vs [0, total) and which bound to search.
+ *   - Prefix sum overflow with large weights -> long.
+ *   - How would you TEST randomness? (run many picks, compare frequencies).
+ *   - Random Pick Index (LC 398) / pick from a stream: reservoir sampling.
+ *
  * Run:  java src/RandomPickWithWeight.java
  */
 import java.util.*;

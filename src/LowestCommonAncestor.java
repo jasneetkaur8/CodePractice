@@ -26,6 +26,15 @@
  *
  * Note: this is a plain binary tree, NOT a binary search tree.
  *
+ * Interview follow-ups:
+ *   - p or q might NOT exist in the tree (LC 1644): track whether both were found.
+ *   - Nodes have PARENT pointers (LC 1650): like intersection of two linked
+ *       lists -- two pointers that switch heads, O(1) space.
+ *   - It IS a BST (LC 235): walk down using value comparisons, O(h).
+ *   - LCA of MANY nodes (LC 1676): put targets in a set, same recursion.
+ *   - Iterative version (deep tree): parent map via BFS/DFS, then ancestor set.
+ *   - Many LCA queries on the same tree: binary lifting / Euler tour + RMQ.
+ *
  * Run:  java src/LowestCommonAncestor.java
  */
 import java.util.*;

@@ -17,6 +17,15 @@
  *   -1000 <= nums[i] <= 1000
  *   -10^7 <= k <= 10^7
  *
+ * Interview follow-ups:
+ *   - Why sliding window fails here (negatives) and when it works (all positive).
+ *   - Return the subarrays (start/end indexes), not just the count.
+ *   - Longest subarray with sum k (LC 325): store the FIRST index of each prefix.
+ *   - Is there a subarray with sum divisible by k / multiple of k (LC 523, 974):
+ *       prefix sums modulo k (watch negative mod).
+ *   - Binary array: count subarrays with equal 0s and 1s (LC 525).
+ *   - 2D version: number of submatrices summing to target (LC 1074).
+ *
  * Run:  java src/SubarraySumEqualsK.java
  */
 import java.util.*;

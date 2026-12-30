@@ -29,6 +29,13 @@
  *   0 <= number of nodes <= 100
  *   -100 <= Node.val <= 100
  *
+ * Interview follow-ups:
+ *   - DFS version: visit right child first; record the first node at each depth.
+ *   - Left side view: take the first node per level (or visit left first).
+ *   - Return BOTH left and right views / the full boundary of the tree.
+ *   - Bottom view / top view (needs columns, like vertical order).
+ *   - Space: BFS is O(width), DFS is O(height) -- which is better when?
+ *
  * Run:  java src/RightSideView.java
  */
 import java.util.*;

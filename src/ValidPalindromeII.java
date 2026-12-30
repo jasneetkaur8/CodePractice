@@ -13,6 +13,16 @@
  *   1 <= s.length <= 10^5
  *   s consists of lowercase English letters
  *
+ * Interview follow-ups:
+ *   - Delete up to K characters (Valid Palindrome III, LC 1216): min deletions
+ *       = n - LPS(s), O(n^2) DP with O(n) space. See validPalindromeK below.
+ *   - Return the index to delete (or -1).
+ *   - Ignore non-alphanumerics and case (combine with Valid Palindrome I).
+ *   - Why only one mismatch needs checking, and why BOTH skips must be tried
+ *       ("cbbcc" / "ccbbc").
+ *   - Recursive version and stack depth for n = 10^5.
+ *   - Linked list input: find middle, reverse second half, compare with one skip.
+ *
  * Run:  java src/ValidPalindromeII.java
  */
 public class ValidPalindromeII {
@@ -38,6 +48,36 @@ public class ValidPalindromeII {
             if(leftChar!=rightChar) return false;
         }
         return true;
+    }
+
+    // ---------------------------------------------------------------------
+    // Follow-up: Valid Palindrome III (LC 1216) — delete AT MOST k chars.
+    //
+    // min deletions to make s a palindrome = n - LPS(s).
+    // dp[j] (for current i) = min deletions to make s[i..j] a palindrome.
+    //   s[i]==s[j] -> dp[i+1][j-1]
+    //   else       -> 1 + min(dp[i+1][j], dp[i][j-1])
+    // Rolled into a 1D array; `diag` holds dp[i+1][j-1].
+    //
+    // Time O(n^2), Space O(n)
+    // ---------------------------------------------------------------------
+    @SuppressWarnings("unused")
+    private static boolean validPalindromeK(String s, int k) {
+        int n = s.length();
+        int[] dp = new int[n];              // row i+1 initially (all zeros = base case)
+        for (int i = n - 2; i >= 0; i--) {
+            int diag = 0;                   // dp[i+1][i] = 0 (empty range)
+            for (int j = i + 1; j < n; j++) {
+                int below = dp[j];          // dp[i+1][j], before overwrite
+                if (s.charAt(i) == s.charAt(j)) {
+                    dp[j] = diag;
+                } else {
+                    dp[j] = 1 + Math.min(below, dp[j - 1]); // dp[j-1] is already dp[i][j-1]
+                }
+                diag = below;
+            }
+        }
+        return n == 0 || dp[n - 1] <= k;
     }
 
     // ---------------------------------------------------------------------

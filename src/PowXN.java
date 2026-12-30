@@ -19,6 +19,15 @@
  *
  * Answers within a tiny relative error (1e-9) are accepted.
  *
+ * Interview follow-ups:
+ *   - Integer.MIN_VALUE: -n overflows int -> use long before negating.
+ *   - Iterative fast exponentiation (bit by bit) instead of recursion.
+ *   - Modular exponentiation: (x^n) mod m for big ints (avoid overflow with
+ *       long multiplication; (a*b) % m).
+ *   - Matrix exponentiation: nth Fibonacci in O(log n).
+ *   - Square root without Math.sqrt (LC 69): binary search / Newton's method.
+ *   - Precision issues with doubles for large n.
+ *
  * Run:  java src/PowXN.java
  */
 public class PowXN {

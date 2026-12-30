@@ -16,6 +16,13 @@
  *   0 <= s.length <= 5 * 10^4
  *   s consists of English letters, digits, symbols and spaces
  *
+ * Interview follow-ups:
+ *   - Return the substring itself, not just the length.
+ *   - Use int[128] last-seen index instead of a HashMap (jump `left` directly).
+ *   - At most K distinct characters (LC 340) / at most 2 distinct (LC 159).
+ *   - Allow each character to repeat at most k times.
+ *   - Unicode input: array size no longer works -> HashMap / code points.
+ *
  * Run:  java src/LongestSubstringWithoutRepeating.java
  */
 import java.util.*;

@@ -18,6 +18,15 @@
  *
  * Can you solve it without fully sorting the array?
  *
+ * Interview follow-ups:
+ *   - Min-heap of size k: O(n log k), O(k) space.
+ *   - Quickselect: O(n) average, O(n^2) worst; randomize the pivot. Use 3-way
+ *       partition to handle many duplicates.
+ *   - Counting sort: values are bounded to [-10^4, 10^4], so O(n + range).
+ *   - Streaming (Kth Largest in a Stream, LC 703): keep the size-k min-heap.
+ *   - k-th largest DISTINCT value.
+ *   - Data too big for one machine: per-shard top-k, then merge.
+ *
  * Run:  java src/KthLargestElement.java
  */
 import java.util.*;

@@ -28,6 +28,13 @@
  *   path contains English letters, digits, '.', '/' or '_'
  *   path is a valid absolute Unix path
  *
+ * Interview follow-ups:
+ *   - Support a RELATIVE path plus a current working directory (cd command).
+ *   - Symlinks: how would resolution change?
+ *   - Use a Deque so you can build the result from the front without reversing.
+ *   - Parse without split() (single pass with index) -- O(n), no regex.
+ *   - Windows paths / escaped slashes / validation of invalid input.
+ *
  * Run:  java src/SimplifyPath.java
  */
 import java.util.*;

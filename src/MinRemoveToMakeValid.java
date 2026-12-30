@@ -19,6 +19,15 @@
  *   1 <= s.length <= 10^5
  *   s[i] is '(', ')' or a lowercase letter
  *
+ * Interview follow-ups:
+ *   - O(1) extra space (besides the output): two passes -- left-to-right drop
+ *       unmatched ')', then right-to-left drop extra '(' (or count opens and
+ *       drop the last `open` '(' chars).
+ *   - Return only the COUNT of removals (Minimum Add to Make Valid, LC 921).
+ *   - Return ALL valid strings with the minimum removals (LC 301): BFS/backtrack.
+ *   - Multiple bracket types: (), [], {} -- need a stack of types.
+ *   - Is the string valid? (LC 20) -- the base question.
+ *
  * Run:  java src/MinRemoveToMakeValid.java
  */
 import java.util.*;
@@ -45,7 +54,7 @@ public class MinRemoveToMakeValid {
         }
         StringBuilder sb = new StringBuilder();
         for(int j=0;j<s.length();j++){
-            if(!remove[j]){
+            if(! remove[j]){
                 sb.append(stringArray[j]);
             }
         }
@@ -54,12 +63,54 @@ public class MinRemoveToMakeValid {
         // TODO: write your solution here
         return s;
     }
-
-    private static void removeChar(String s, int indexToRemoveFrom){
-        StringBuilder sb = new StringBuilder(s.substring(0,indexToRemoveFrom));
-        sb = sb.append(s.substring(indexToRemoveFrom+1, s.length()));
-        s = sb.toString();
+/*
+Alternate
+static String minRemoveToMakeValid(String s) {
+    StringBuilder sb = new StringBuilder(s);
+    Deque<Integer> open = new ArrayDeque<>();
+    for (int i = 0; i < sb.length(); i++) {
+        char c = sb.charAt(i);
+        if (c == '(') open.push(i);
+        else if (c == ')') { if (open.isEmpty()) sb.setCharAt(i, '*'); else open.pop(); }
     }
+    while (!open.isEmpty()) sb.setCharAt(open.pop(), '*');
+    return sb.toString().replace("*", "");
+}
+ */
+
+    /*
+    1. Solve it without a stack or set (the most common one)
+
+The stack stores indices, so it uses O(n) extra space. They want the version that only keeps a counter and makes two passes:
+
+- Forward pass: skip any ) that has no open ( to match it. Count how many ( are still open at the end.
+- Second pass: remove that many (, starting from the right. The rightmost ones are the ones with nothing after them to close them.
+
+public String minRemoveToMakeValid(String s) {
+    StringBuilder sb = new StringBuilder();
+    int open = 0, balance = 0;
+    for (char c : s.toCharArray()) {
+        if (c == '(') { open++; balance++; }
+        else if (c == ')') {
+            if (balance == 0) continue;   // unmatched ')'
+            balance--;
+        }
+        sb.append(c);
+    }
+    // keep only the first (open - balance) '(' characters
+    int keepOpen = open - balance;
+    StringBuilder res = new StringBuilder();
+    for (int i = 0; i < sb.length(); i++) {
+        char c = sb.charAt(i);
+        if (c == '(') {
+            if (keepOpen == 0) continue;
+            keepOpen--;
+        }
+        res.append(c);
+    }
+    return res.toString();
+}
+     */
 
     // ---------------------------------------------------------------------
     // Test harness: since any valid answer is accepted, each result is checked

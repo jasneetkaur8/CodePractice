@@ -20,6 +20,15 @@
  *
  * The result may be in any order (the tests sort it before comparing).
  *
+ * Interview follow-ups:
+ *   - Insert one new interval into a SORTED, non-overlapping list (LC 57): O(n),
+ *       no sort needed.
+ *   - Intervals arrive as a stream: keep a TreeMap keyed by start.
+ *   - Intersection of two sorted interval lists (LC 986): two pointers.
+ *   - Minimum meeting rooms (LC 253): sort starts/ends or min-heap of ends.
+ *   - Merge in place with O(1) extra space (besides the sort).
+ *   - Touching intervals should NOT merge: change <= to <.
+ *
  * Run:  java src/MergeIntervals.java
  */
 import java.util.*;
